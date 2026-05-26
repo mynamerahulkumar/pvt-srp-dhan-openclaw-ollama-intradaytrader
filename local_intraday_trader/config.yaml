@@ -1,0 +1,51 @@
+openclaw:
+  # true = skip OpenClaw and run intraday_engine.py directly (faster)
+  prefer_direct_scan: true
+  # optional: URL when using `ollama launch openclaw` (e.g. http://127.0.0.1:18789)
+  gateway_url: "http://127.0.0.1:18789"
+recommendations:
+  top_n: 5
+  candidate_pool: 20
+scan:
+  allow_when_closed: true
+  use_reference_close_after_hours: true
+  auto_scan_on_startup: true
+  allow_llm_without_quotes: true
+refresh:
+  auto_refresh_seconds: 120
+  price_only_refresh: true
+ollama:
+  model: "qwen3.5:4b"
+  model_fallback: "qwen2.5:7b"
+  context_tokens: 32768
+  use_thinking: false
+search:
+  max_results: 8
+  query_template: "NSE India intraday stocks today top movers news {date}"
+  query_template_next_session: "NSE India intraday stocks to watch next session {date} premarket outlook"
+risk:
+  default_sl_pct: 0.6
+  default_tp_pct: 1.2
+  min_risk_reward: 1.5
+dhan:
+  exchange_segment: "NSE_EQ"
+  instrument_type: "EQUITY"
+  scrip_cache_hours: 24
+telegram:
+  enabled: true
+  morning_enabled: true
+  morning_time: "08:30"
+  timezone: "Asia/Kolkata"
+  weekdays_only: true
+  parse_mode: "HTML"
+watchlist_fallback:
+  - RELIANCE
+  - HDFCBANK
+  - INFY
+  - TCS
+  - ICICIBANK
+  - SBIN
+  - BHARTIARTL
+  - ITC
+  - KOTAKBANK
+  - LT

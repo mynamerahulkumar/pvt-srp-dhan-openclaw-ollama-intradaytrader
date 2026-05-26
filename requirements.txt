@@ -1,0 +1,27 @@
+# Intraday Trader — install from repo root:
+#   pip install -r requirements.txt
+
+# UI
+streamlit>=1.44.0
+
+# Data & config
+pandas>=2.0.0
+pyyaml>=6.0.0
+python-dotenv>=1.0.0
+
+# HTTP (Dhan quotes, Telegram, Ollama web search)
+requests>=2.31.0
+
+# Local LLM + optional Ollama cloud web search
+ollama>=0.5.0
+
+# Morning Telegram schedule (start.py)
+apscheduler>=3.10.0
+
+# Dhan REST + scrip master (optional vendored copy under bkp_dhan/)
+dhanhq>=2.2.0
+websockets>=12.0.1
+pyOpenSSL>=23.0.0
+
+# Timezone data on Windows (IST scheduler)
+tzdata>=2024.1; sys_platform == "win32"
